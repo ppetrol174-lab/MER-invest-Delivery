@@ -1,0 +1,31 @@
+.placeholder-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.placeholder-card {
+  text-align: center;
+  padding: 3rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.placeholder-icon {
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+h1 {
+  font-size: 1.6rem;
+  color: var(--color-text);
+  margin: 0 0 0.5rem;
+}
+
+p {
+  color: var(--color-text-secondary);
+}

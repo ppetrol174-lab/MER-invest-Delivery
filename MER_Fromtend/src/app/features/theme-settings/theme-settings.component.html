@@ -1,0 +1,30 @@
+<div class="theme-page">
+  <h1 class="page-title">المظهر</h1>
+
+  <div class="themes-grid">
+
+    @for (theme of themes; track theme.id) {
+
+    <div class="theme-card"
+     [class.selected]="themeService.currentTheme() === theme.id" (click)="selectTheme(theme.id)">
+      <div class="theme-preview" [style.background]="theme.bg">
+        <div class="preview-header" [style.background]="theme.primary"></div>
+        <div class="preview-body">
+          <div class="preview-line" [style.background]="theme.primary" [style.opacity]="0.2"></div>
+          <div class="preview-line" [style.background]="theme.primary" [style.opacity]="0.15"></div>
+        </div>
+      </div>
+      <div class="theme-name">{{ theme.name }}</div>
+      @if (themeService.currentTheme() === theme.id) {
+      <div class="selected-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      }
+    </div>
+    }
+  </div>
+
+
+</div>

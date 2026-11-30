@@ -1,0 +1,228 @@
+<div class="sidebar" [class.open]="sidebarOpen()">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+        <path d="M2 17l10 5 10-5" />
+        <path d="M2 12l10 5 10-5" />
+      </svg>
+      <span>التقارير</span>
+    </div>
+
+
+
+
+    <button class="close-btn" (click)="onClose()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+
+  </div>
+
+
+
+  <nav class="sidebar-nav">
+    <ul>
+      <li class="nav-item has-submenu" [class.expanded]="isExpanded('reports')">
+
+
+        <button class="nav-link" (click)="toggleSection('reports')">
+          <app-icons name="reports"></app-icons>
+          <span>التقارير</span>
+          <span class="chevron" [class.open]="isExpanded('reports')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </span>
+        </button>
+
+
+        <ul class="submenu" [class.open]="isExpanded('reports')">
+          <li class="nav-item has-submenu" [class.expanded]="isExpanded('stations')">
+            <button class="nav-link" (click)="toggleSection('stations')">
+              <app-icons name="stations"></app-icons>
+
+
+
+
+              <span>المحطات</span>
+              <span class="chevron" [class.open]="isExpanded('stations')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+
+
+            </button>
+
+
+
+
+            <ul class="submenu" [class.open]="isExpanded('stations')">
+              <li>
+                <a routerLink="/reports/stations-interior" routerLinkActive="active" (click)="onClose()">
+                  <app-icons name="stations"></app-icons>
+                  محطات مركبات وزارة الداخلية
+                </a>
+              </li>
+
+
+
+
+
+              <li>
+
+
+                <a routerLink="/reports/stations-defense" routerLinkActive="active" (click)="onClose()">
+                  <app-icons name="stations"></app-icons>
+                  محطات مركبات وزارة الدفاع
+                </a>
+
+
+              </li>
+
+
+
+              <li>
+                <a routerLink="/reports/tyba-daily-sales" routerLinkActive="active" (click)="onClose()">
+                  <app-icons name="stations"></app-icons>
+                  مبيعات محطات طيبة خلال اليوم
+                </a>
+              </li>
+
+
+
+
+
+
+              <li>
+                <a routerLink="/reports/station-notes" routerLinkActive="active" (click)="onClose()">
+                  <app-icons name="stations"></app-icons>
+                  تقرير الشهري للمحطات
+                </a>
+              </li>
+
+
+
+
+
+
+
+
+              <li>
+                <a routerLink="/reports/stations-95" routerLinkActive="active" (click)="onClose()">
+                  <app-icons name="stations"></app-icons>
+                  المحطات التي تبيع بنزين 95
+                </a>
+              </li>
+
+
+
+
+              <li>
+            </ul>
+          </li>
+
+
+          <li class="nav-item has-submenu" [class.expanded]="isExpanded('sales')">
+
+
+            <button class="nav-link" (click)="toggleSection('sales')">
+              <app-icons name="sales"></app-icons>
+              <span>المبيعات</span>
+              <span class="chevron" [class.open]="isExpanded('sales')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+
+
+
+            <ul class="submenu" [class.open]="isExpanded('sales')">
+              <li>
+                <a routerLink="/reports/device-fuel-sales" routerLinkActive="active" (click)="onClose()">
+                  <app-icons name="fuel"></app-icons>
+                  كمية مبيعات جهاز من الوقود
+                </a>
+              </li>
+
+
+
+
+              <li>
+                <a routerLink="/reports/paid-devices-expiring" routerLinkActive="active" (click)="onClose()">
+                  <app-icons name="reports"></app-icons>
+                  انتهاء اشتراكات الأجهزة المدفوعة
+                </a>
+              </li>
+
+
+
+
+
+
+            </ul>
+          </li>
+
+
+
+
+
+
+
+
+          <li class="nav-item has-submenu" [class.expanded]="isExpanded('cards')">
+            <button class="nav-link" (click)="toggleSection('cards')">
+              <app-icons name="cards"></app-icons>
+
+
+
+              <span>البطاقات</span>
+              <span class="chevron" [class.open]="isExpanded('cards')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+
+
+
+            <ul class="submenu" [class.open]="isExpanded('cards')">
+              <li>
+                <a routerLink="/reports/cards/active-by-entity" routerLinkActive="active" (click)="onClose()">
+                  <app-icons name="cards"></app-icons>
+                  عدد البطاقات الحكومية الفعّالة حسب الجهة
+                </a>
+              </li>
+
+
+
+              <li>
+                <a routerLink="/reports/cards/sales-by-card" routerLinkActive="active" (click)="onClose()">
+                  <app-icons name="cards"></app-icons>
+                  مبيعات حسب البطاقة
+                </a>
+              </li>
+
+
+              <li>
+                <a routerLink="/reports/cards/all-cards-sales-period" routerLinkActive="active" (click)="onClose()">
+                  <app-icons name="cards"></app-icons>
+                  مبيعات البطاقات الحكومية لكل جهة
+                </a>
+              </li>
+
+
+            </ul>
+          </li>
+        </ul>
+      </li>
+
+
+    </ul>
+  </nav>
+</div>

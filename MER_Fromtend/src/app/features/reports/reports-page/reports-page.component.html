@@ -1,0 +1,31 @@
+<div class="dashboard">
+  @if (showWelcome()) {
+  <div class="welcome-banner animate-fade-in" role="status" aria-live="polite">
+    أهلاً وسهلاً في نظام التقارير
+  </div>
+  }
+
+  <div class="welcome animate-fade-in">
+    <h1>لوحة التحكم</h1>
+    <p>مرحباً بك في نظام التقارير </p>
+  </div>
+
+  <div class="stats-grid">
+    @for (stat of stats; track stat.label) {
+    <div class="stat-card animate-fade-in">
+      <div class="stat-icon" [class.sales]="stat.color === 'warning'" [class.cards]="stat.color === 'pink'"
+        [class.devices]="stat.color === 'green' || stat.color === 'blue'">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stat.value }}</span>
+        <span class="stat-label">{{ stat.label }}</span>
+      </div>
+    </div>
+    }
+  </div>
+</div>

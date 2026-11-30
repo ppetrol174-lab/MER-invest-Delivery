@@ -1,0 +1,21 @@
+<div class="page">
+  <h1 class="page-title">{{ title }}</h1>
+
+  <div class="form-card">
+    <app-report-form [fields]="formFields" submitLabel="عرض التقرير" (submit)="onSubmit($event)">
+
+    </app-report-form>
+  </div>
+
+  <div class="table-card">
+    <app-report-table [columns]="[
+        { key: 'ministry_name', label: 'الوزارة' },
+        { key: 'entity_name', label: 'الجهة' },
+        { key: 'cards_count', label: 'عدد البطاقات' },
+        { key: 'vehicles_count', label: 'عدد المركبات' },
+        { key: 'sales_count', label: 'عدد المبيعات' },
+        { key: 'total_quantity', label: 'الكمية الإجمالية' }
+      ]" [data]="data" [loading]="loading" [showSerial]="true" emptyMessage="لا توجد بيانات"
+      exportFileName="government-card-sales-by-entity"></app-report-table>
+  </div>
+</div>

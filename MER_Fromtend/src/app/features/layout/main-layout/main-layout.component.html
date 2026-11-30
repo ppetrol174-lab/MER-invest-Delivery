@@ -1,0 +1,14 @@
+<div class="layout">
+  <app-sidebar [sidebarOpen]="sidebarOpen()" (close)="sidebarOpen.set(false)"></app-sidebar>
+
+  <div class="main-content">
+    <app-header (toggleSidebar)="toggleSidebar()"></app-header>
+
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+  @if (sidebarOpen()) {
+  <div class="overlay" (click)="toggleSidebar()"></div>
+  }
+</div>

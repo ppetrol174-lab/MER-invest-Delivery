@@ -1,0 +1,45 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit($event)" class="report-form">
+  <div class="form-fields">
+    @for (field of fields(); track field.name) {
+    <div class="form-group" [class.required]="field.required">
+      <label [for]="field.name">{{ field.label }}</label>
+      @if (field.type === 'select') {
+      <div class="custom-select" [class.open]="dropdownOpen[field.name]">
+        <button type="button" class="select-trigger" [id]="field.name" [attr.aria-expanded]="dropdownOpen[field.name]"
+          (click)="toggleDropdown(field.name)">
+          <span>{{ form.get(field.name)?.value || field.placeholder || 'اختر...' }}</span>
+          <span class="select-arrow">▾</span>
+        </button>
+
+        <ul class="select-options" role="listbox">
+          @for (opt of field.options; track opt) {
+          <li class="select-option" [class.selected]="form.get(field.name)?.value === opt"
+            (click)="selectOption(field.name, opt)" tabindex="0" (keydown.enter)="selectOption(field.name, opt)">
+            {{ opt }}
+          </li>
+          }
+        </ul>
+      </div>
+      } @else if (field.type === 'date') {
+      <input [id]="field.name" type="date" [formControlName]="field.name" [placeholder]="field.placeholder || ''">
+      <div class="field-error" *ngIf="form.get(field.name)?.invalid && form.get(field.name)?.touched">
+        <small *ngIf="form.get(field.name)?.errors?.['required']">هذا الحقل مطلوب</small>
+      </div>
+      } @else {
+      <input [id]="field.name" type="text" [formControlName]="field.name" [placeholder]="field.placeholder || ''">
+      <div class="field-error" *ngIf="form.get(field.name)?.invalid && form.get(field.name)?.touched">
+        <small *ngIf="form.get(field.name)?.errors?.['required']">هذا الحقل مطلوب</small>
+      </div>
+      }
+    </div>
+    }
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">
+      {{ submitLabel() }}
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="onReset()">
+      مسح
+    </button>
+  </div>
+</form>

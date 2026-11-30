@@ -1,0 +1,23 @@
+<div class="page">
+  <h1 class="page-title">{{ title }}</h1>
+  <div class="form-card">
+    <app-report-form [fields]="formFields" submitLabel="عرض التقرير" (submit)="onSubmit($event)"></app-report-form>
+  </div>
+  @if (error()) {
+  <div class="error-card">
+    {{ error() }}
+  </div>
+  }
+  <div class="table-card">
+    <app-report-table [columns]="[
+        { key: 'facility_name', label: 'اسم المحطة' },
+        { key: 'day', label: 'التاريخ' },
+        { key: 'product_name', label: 'المنتج' },
+        { key: 'total_amount', label: 'الكمية' },
+        { key: 'total_value', label: 'القيمة' },
+        { key: 'total_transactions', label: 'عدد العمليات' },
+        { key: 'facility_owner', label: 'ملكية' }
+      ]" [data]="data()" [loading]="loading()" [showSerial]="true" emptyMessage="لا توجد بيانات"
+      exportFileName="tyba-daily-sales"></app-report-table>
+  </div>
+</div>

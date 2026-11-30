@@ -1,0 +1,53 @@
+<div class="page">
+
+  <h1 class="page-title">{{ title }}</h1>
+
+
+
+  <div class="kpi-row">
+    <div class="kpi-card small">
+      <div class="kpi-label">عدد البطاقات الحكومية الفعالة حسب الجهة
+      </div>
+
+
+      <div class="kpi-value">{{ activeCardsCount() !== null ? activeCardsCount() : '—' }}</div>
+    </div>
+  </div>
+
+
+
+
+
+
+  <div class="table-card">
+
+    @if (loading()) {
+
+    <div class="loading-state">
+
+      <p>جاري تحميل البيانات.....</p>
+
+    </div>
+
+    } @else if (errorMessage()) {
+
+    <div class="empty-state" style="color: #b42318;">
+
+      <p>{{ errorMessage() }}</p>
+
+    </div>
+    } @else {
+    <app-report-table [columns]="[
+
+
+
+          
+          { key: 'entity_name', label: 'اسم الجهة' },
+          { key: 'active_cards', label: ' عدد البطاقات الفعالة ' },
+         
+        ]" [data]="data()" [loading]="false" [showSerial]="true" exportFileName="GovernmentActiveCardsByEntity">
+
+    </app-report-table>
+    }
+  </div>
+</div>

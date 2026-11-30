@@ -1,0 +1,124 @@
+<div class="table-wrapper">
+
+
+  @if (loading()) {
+
+
+
+  <div class="loading-state">
+    <app-icons name="loading"></app-icons>
+    <p>جاري تحميل البيانات...</p>
+  </div>
+
+
+  } @else if (data().length === 0) {
+  <div class="empty-state">
+    <app-icons name="empty-state"></app-icons>
+    <p>{{ emptyMessage() }}</p>
+  </div>
+
+
+
+  } @else {
+  <div class="table-toolbar">
+    @if (showSearch()) {
+    <div class="search-box">
+      <app-icons name="search"></app-icons>
+      <input type="text" [placeholder]="'بحث...'" (input)="onSearch($any($event.target).value)">
+    </div>
+    }
+
+
+
+
+    @if (showExport()) {
+    <button class="btn btn-secondary" (click)="exportExcel()">
+      <app-icons name="export"></app-icons>
+      Excel
+    </button>
+    <button class="btn btn-secondary" (click)="exportPdf()">
+      <app-icons name="export"></app-icons>
+      PDF
+    </button>
+    }
+
+
+
+
+
+
+
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+
+
+
+
+
+
+
+          @if (showSerial()) {
+          <th>رقم</th>
+          }
+          @for (col of columns(); track col.key) {
+          <th>
+            {{ col.label }}
+          </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of paginatedData(); track $index; let i = $index){
+
+        <tr>
+          @if (showSerial()) {
+          <td>{{ (currentPage() - 1) * pageSize() + i + 1 }}</td>
+          }
+          @for (col of columns(); track col.key) {
+          @if (col.key === '__actions__') {
+          <td>
+            <div class="table-actions">
+              @if (rowActionHandlers()?.onEdit) {
+              <button type="button" class="action-btn edit-btn"
+                (click)="rowActionHandlers()!.onEdit!(row)">تعديل</button>
+              }
+              @if (rowActionHandlers()?.onDelete) {
+              <button type="button" class="action-btn delete-btn"
+                (click)="rowActionHandlers()!.onDelete!(row)">حذف</button>
+              }
+            </div>
+          </td>
+          } @else {
+          <td>
+            @if (col.key === 'password') {
+            {{ row.password ? '********' : '—' }}
+            } @else {
+            {{ row[col.key] }}
+            }
+          </td>
+          }
+          }
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (totalPages() > 1) {
+  <div class="pagination">
+    <button class="page-btn" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+      <app-icons name="chevron-right"></app-icons>
+    </button>
+
+    <span class="page-info">صفحة {{ currentPage() }} من {{ totalPages() }}</span>
+
+    <button class="page-btn" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()">
+      <app-icons name="chevron-left"></app-icons>
+    </button>
+  </div>
+  }
+  }
+</div>

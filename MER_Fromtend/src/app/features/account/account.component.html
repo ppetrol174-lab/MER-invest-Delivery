@@ -1,0 +1,35 @@
+<div class="account-page">
+
+
+  <div class="account-grid">
+
+    <div class="card profile-card">
+
+      <div class="avatar-section">
+        <div class="avatar-preview">
+          @if (previewUrl()) {
+          <img [src]="previewUrl()" alt="avatar">
+          } @else {
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          }
+        </div>
+        <label class="upload-btn">
+          <input type="file" accept="image/*" (change)="onFileChange($event)">
+          تغيير الصورة
+        </label>
+      </div>
+      <div class="user-info">
+        <div class="info-row">
+          <span class="label">اسم المستخدم</span>
+          <span class="value">{{ user?.username }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">الصلاحية</span>
+          <span class="value">{{ user?.permission }}</span>
+
+        </div>
+      </div>
+    </div>

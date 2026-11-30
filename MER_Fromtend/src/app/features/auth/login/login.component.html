@@ -1,0 +1,46 @@
+<div class="login-page">
+  <div class="login-card animate-fade-in">
+    <div class="logo-area">
+      <div class="logo-preview"> <img src="/images/logo.jpg" alt="شعار النظام" /> </div>
+      <h1>نظام التقارير</h1>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+        @if (error())
+        { <div class="error-msg">{{
+          error() }}
+        </div> }
+        <div class="form-group">
+
+          <label for="username">اسم المستخدم</label>
+
+          <input id="username" type="text" formControlName="username" placeholder="أدخل اسم المستخدم"
+            autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="password">كلمة المرور</label>
+          <input id="password" type="password" formControlName="password" placeholder="أدخل كلمة المرور"
+            autocomplete="current-password" />
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+        <div class="form-group">
+          <label for="department_password"> هل أنت موظف بقسم الاستثمار </label>
+          <input id="department_password" type="password" formControlName="department_password" />
+        </div>
+        <button type="submit" class="btn-login" [disabled]="loading()">
+          @if (loading())
+          { <span class="spinner"></span> }
+          <span>تسجيل الدخول</span> </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="report-page">
+  <h2 class="title">{{ title }}</h2>
+
+  <app-report-form [fields]="formFields" submitLabel="عرض التقرير" (submit)="onSubmit($event)">
+
+  </app-report-form>
+
+  <app-report-table [columns]="columns" [data]="data()" [loading]="loading()" emptyMessage="لا توجد بيانات"
+    exportFileName="device-fuel-sales">
+  </app-report-table>
+</div>

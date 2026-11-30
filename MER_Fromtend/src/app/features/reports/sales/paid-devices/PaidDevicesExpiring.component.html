@@ -1,0 +1,11 @@
+<div class="report-page" dir="rtl">
+  <h2 class="title">{{ title }}</h2>
+
+  <app-report-form [fields]="formFields" (submit)="onSubmit($event)">
+
+  </app-report-form>
+
+  <app-report-table [columns]="columns" [data]="data()" [loading]="loading()"
+    emptyMessage="لا توجد أجهزة ضمن الفترة المحددة" exportFileName="paid-devices-expiring">
+  </app-report-table>
+</div>
