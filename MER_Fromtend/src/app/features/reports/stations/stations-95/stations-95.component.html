@@ -38,11 +38,9 @@
     } @else {
 
     <app-report-table [columns]="[
-      
-      { key: 'facility_name', label: 'اسم المحطة' },
-      
-      
-       ]" [data]="data()" [loading]="false" [showSerial]="true" exportFileName="stations-95">
+  { key: 'id', label: 'رقم المحطة' },
+  { key: 'facility_name', label: 'اسم المحطة' }
+]" [data]="data()" [loading]="false" [showSerial]="true" exportFileName="stations-95">
     </app-report-table>
     }
   </div>
