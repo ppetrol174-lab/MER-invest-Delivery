@@ -540,7 +540,6 @@ public function deviceFuelSales(Request $request)
     $mysql = "
         SELECT
             d.serial_no AS device_serial,
-            s.id AS session_id,
             p.product_name_ar AS product_name,
             SUM(gcs.amount) AS amount,
             s.login_date AS session_start,
@@ -563,7 +562,6 @@ public function deviceFuelSales(Request $request)
 
         GROUP BY
             d.serial_no,
-            s.id,
             p.product_name_ar,
             s.login_date,
             s.logout_date
