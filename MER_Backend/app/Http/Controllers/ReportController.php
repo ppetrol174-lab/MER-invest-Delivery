@@ -776,8 +776,6 @@ public function deviceFuelSales(Request $request)
                 ON fg.id = fgm.fac_group_id
             JOIN facility f
                 ON f.id = fgm.facility_id
-            JOIN facility_details fd
-                ON fd.facility_id = f.id
             WHERE fg.id = 306
         ");
 
@@ -792,8 +790,7 @@ public function deviceFuelSales(Request $request)
                 ON fg.id = fgm.fac_group_id
             JOIN facility f
                 ON f.id = fgm.facility_id
-            JOIN facility_details fd
-                ON fd.facility_id = f.id
+          
             WHERE fg.id = 305
         ");
 
